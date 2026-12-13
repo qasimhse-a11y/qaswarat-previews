@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qaswarat Al-Arab website preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1424);--soft:light-dark(#f1f5fa,#101d33);--card:light-dark(#ffffff,#13223b);
+--ink:light-dark(#0b1a2e,#e8eef7);--mute:light-dark(#4a5a70,#9fb0c8);--line:light-dark(#dbe3ee,#22344f);
+--blue:#0c4f96;--blue2:light-dark(#0c4f96,#5b9be6);--navy:#071a33;--plum:#7b2f80;--plum2:light-dark(#7b2f80,#d58bdb);
+--h:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--b:'IBM Plex Sans Arabic','Readex Pro',system-ui,sans-serif;--r:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--h);line-height:1.08;margin:0;letter-spacing:-.01em}
+:lang(ar) h1,:lang(ar) h2,:lang(ar) h3{letter-spacing:0;line-height:1.3}
+:lang(ar) body{line-height:1.85}
+h1{font-size:clamp(36px,6vw,64px);font-weight:700}
+h2{font-size:clamp(28px,4vw,44px);font-weight:600}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+section{padding-block:clamp(56px,8vw,104px)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:62ch}
+.kick{font-family:var(--h);font-weight:500;color:var(--plum2);font-size:15px;margin-bottom:12px;display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px var(--h);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri:hover{background:#0a4383}
+.btn.ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.btn.line{border-color:var(--line);color:var(--ink);background:var(--card)}
+.btn svg{width:18px;height:18px}
+[dir=rtl] .flip{transform:scaleX(-1)}
+:focus-visible{outline:3px solid #5b9be6;outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-inline-end:auto}
+.brand .tile{background:#fff;border-radius:12px;padding:6px 8px;box-shadow:0 0 0 1px var(--line)}
+.brand img{height:30px;width:auto}
+.brand b{font:700 16px/1.15 var(--h);display:block;color:var(--blue2);white-space:nowrap}
+.brand small{font-size:12.5px;color:var(--mute);display:block}
+nav.main{display:flex;gap:4px}
+nav.main a{text-decoration:none;font:500 15px var(--h);padding:10px 14px;border-radius:999px;color:var(--mute)}
+nav.main a:hover{color:var(--ink);background:var(--soft)}
+nav.main a[aria-current=page]{color:var(--blue2);background:var(--soft)}
+.lang{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--h);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.lang svg{width:18px;height:18px}
+.menu{display:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+@media(max-width:940px){
+ nav.main{position:fixed;inset:72px 0 auto 0;flex-direction:column;background:var(--bg);padding:12px 16px 20px;border-bottom:1px solid var(--line);box-shadow:0 20px 40px rgba(7,26,51,.12);display:none}
+ nav.main.open{display:flex}
+ nav.main a{font-size:17px;padding:14px 16px}
+ .menu{display:inline-flex}
+ .brand small{display:none}
+ .bar{gap:10px}
+}
+@media(max-width:400px){.brand b{font-size:14px}.lang svg{display:none}.lang{padding:0 12px}}
+@media(max-width:700px){.hero::after,[dir=rtl] .hero::after{background:linear-gradient(180deg,rgba(7,26,51,.55) 0%,rgba(7,26,51,.9) 70%)}}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--navy);padding:0;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(7,26,51,.94) 0%,rgba(7,26,51,.78) 42%,rgba(7,26,51,.15) 100%)}
+[dir=rtl] .hero::after{background:linear-gradient(-100deg,rgba(7,26,51,.94) 0%,rgba(7,26,51,.78) 42%,rgba(7,26,51,.15) 100%)}
+.hero .wrap{position:relative;z-index:1;min-height:min(86vh,760px);display:flex;flex-direction:column;justify-content:center;padding-block:96px 64px}
+.hero h1{max-width:15ch}
+.hero p{color:#d3deec;max-width:52ch;margin-block:22px 32px;font-size:clamp(17px,1.7vw,20px)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:8px 16px 8px 10px;border-radius:999px;font:500 14px var(--h);margin-bottom:24px;width:fit-content;backdrop-filter:blur(6px)}
+[dir=rtl] .badge{padding:8px 10px 8px 16px}
+.badge i{width:26px;height:26px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;font-style:normal}
+.badge svg{width:15px;height:15px}
+.page-hero .wrap{min-height:380px;padding-block:80px 56px}
+.page-hero h1{font-size:clamp(34px,5vw,56px);max-width:18ch}
+
+/* figures */
+.figs{background:var(--blue);color:#fff;padding-block:0}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fig{padding:30px 24px;border-inline-start:1px solid rgba(255,255,255,.18)}
+.fig:first-child{border-inline-start:0;padding-inline-start:0}
+.fig b{font:700 clamp(30px,3.6vw,44px)/1 var(--h);display:block;margin-bottom:8px}
+.fig span{color:#cfe0f5;font-size:14.5px;line-height:1.45;display:block}
+@media(max-width:760px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{border-inline-start:0;padding-inline:0;border-top:1px solid rgba(255,255,255,.18)}.fig:nth-child(-n+2){border-top:0}.fig:nth-child(even){padding-inline-start:20px;border-inline-start:1px solid rgba(255,255,255,.18)}}
+
+/* heads */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:44px}
+.head > div{max-width:680px}
+.head h2+p{margin-top:16px}
+
+/* service cards */
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(7,26,51,.12)}
+.svc img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.svc div{padding:22px 22px 26px;display:grid;gap:8px}
+.svc p{color:var(--mute);font-size:15.5px}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--blue2);display:grid;place-items:center;margin-bottom:6px}
+.ico svg{width:24px;height:24px}
+
+/* feature */
+.feature{background:var(--navy);color:#fff}
+.feature .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.feature .shots{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(320px,42vw,520px)}
+.feature .shots img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.feature .shots img:first-child{grid-row:span 2}
+.feature .kick{color:#e3a6e8}
+.feature p{color:#c3cfe0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-block:24px 30px}
+.chip{font:500 14px var(--h);padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+@media(max-width:860px){.feature .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* clients */
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
+.logos span{font:600 16px var(--h);color:var(--mute);padding:16px 22px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:center;display:grid;place-items:center}
+
+/* cta band */
+.band{background:linear-gradient(120deg,var(--blue) 0%,#0a3a70 60%,var(--plum) 140%);color:#fff;border-radius:28px;padding:clamp(32px,5vw,60px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.band p{color:#d6e3f3;margin-top:10px;max-width:52ch}
+.band .btn.pri{background:#fff;color:var(--blue)}
+
+/* about */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.split img{border-radius:22px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.split .txt{display:grid;gap:18px}
+.split .txt p{color:var(--mute)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.mv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mv article{border-radius:var(--r);padding:clamp(26px,4vw,40px);display:grid;gap:12px}
+.mv article:first-child{background:var(--blue);color:#fff}
+.mv article:first-child p{color:#d6e3f3}
+.mv article:last-child{background:var(--plum);color:#fff}
+.mv article:last-child p{color:#f0dcf2}
+@media(max-width:760px){.mv{grid-template-columns:minmax(0,1fr)}}
+.vals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.vals div{background:var(--card);padding:26px;display:grid;gap:8px;align-content:start}
+.vals p{color:var(--mute);font-size:15px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.person{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:grid;gap:10px;align-content:start}
+.av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--plum));color:#fff;display:grid;place-items:center;font:600 22px var(--h)}
+.person .role{color:var(--plum2);font:500 14.5px var(--h)}
+.person p{color:var(--mute);font-size:15px}
+.creds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.cred{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:var(--r);background:var(--soft)}
+.cred .ico{background:var(--card);margin:0;flex:none}
+.cred span{color:var(--mute);font-size:14.5px;display:block}
+
+/* services */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px;position:relative;display:grid;gap:10px;align-content:start}
+.step::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:600 15px var(--h)}
+.step ul{margin:0;padding-inline-start:18px;color:var(--mute);font-size:14.5px;display:grid;gap:4px}
+@media(max-width:1080px){.steps{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}}
+.sol{display:grid;gap:20px}
+.solrow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.solrow img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.solrow > div{padding:clamp(24px,4vw,44px);display:grid;gap:14px;align-content:center}
+.solrow p{color:var(--mute)}
+.solrow:nth-child(even) img{order:2}
+.ticks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px 18px;font-size:15px}
+.ticks li{display:flex;gap:8px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--plum2);margin-top:.6em}
+@media(max-width:760px){.solrow{grid-template-columns:minmax(0,1fr)}.solrow:nth-child(even) img{order:0}.solrow img{min-height:0;aspect-ratio:16/9}}
+.sectors{display:flex;flex-wrap:wrap;gap:10px}
+.sectors span{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:500 15px var(--h)}
+.sectors span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue2)}
+
+/* projects */
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:28px;scrollbar-width:none}
+.filters button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px var(--h);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.shot{position:relative;border-radius:var(--r);overflow:hidden;background:var(--soft);aspect-ratio:4/3;margin:0}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.shot:hover img{transform:scale(1.05)}
+.shot figcaption{position:absolute;inset:auto 0 0 0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(7,26,51,.9));color:#fff;display:grid;gap:2px}
+.shot figcaption b{font:600 16px var(--h)}
+.shot figcaption span{font-size:13.5px;color:#cbd7e8}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px;border-top:1px solid var(--line)}
+.plist div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.plist b{font:500 15.5px var(--h)}
+.plist span{color:var(--mute);font-size:14.5px;flex:none}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+.info{display:grid;gap:14px}
+.info .cred{background:var(--soft)}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font:500 14.5px var(--h)}
+input,select,textarea{font:16px var(--b);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue2);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue2) 20%,transparent)}
+.ok{grid-column:1/-1;background:#e8f6ee;color:#14532d;border-radius:12px;padding:14px 16px;font-size:15px}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+
+/* footer */
+footer{background:var(--navy);color:#c3cfe0;padding-block:56px 28px;margin-top:clamp(56px,8vw,104px)}
+footer .top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer .tile{background:#fff;border-radius:14px;padding:10px 14px;width:fit-content;margin-bottom:16px}
+footer .tile img{height:56px;width:auto}
+footer h3{color:#fff;font-size:16px;margin-bottom:12px}
+footer a{text-decoration:none;display:block;padding:4px 0}
+footer a:hover{color:#fff}
+footer .bot{border-top:1px solid rgba(255,255,255,.14);margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13.5px}
+@media(max-width:760px){footer .top{grid-template-columns:minmax(0,1fr)}}
+
+.fade{animation:fade .5s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#home"><span class="tile"><img src="img/mark.webp" alt="" width="48" height="30"></span><span><b id="bname">Qaswarat Al-Arab</b><small id="btag">General Contracting Company</small></span></a>
+  <nav class="main" id="nav" aria-label="Main"></nav>
+  <button class="lang" id="lang" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>العربية</span></button>
+  <button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+</header>
+<main id="main">Loading…</main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const I={
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+ tower:'<path d="M12 10v12M8 22l4-12 4 12M5 6a9 9 0 0 1 14 0M8 8.5a5 5 0 0 1 8 0"/><circle cx="12" cy="10" r="1"/>',
+ build:'<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>',
+ cam:'<path d="M3 7h13l5-3v12l-5-3H3z"/><path d="M8 13v6M5 19h6"/>',
+ shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+ doc:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+ pin:'<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+ phone:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ check:'<path d="m5 12 5 5 9-10"/>'
+};
+const ic=(n)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const arr=`<span class="flip" style="display:inline-flex">${ic('arrow')}</span>`;
+
+const T={
+en:{
+ name:'Qaswarat Al-Arab',tag:'General Contracting Company',other:'العربية',
+ nav:{home:'Home',about:'About',services:'Services',projects:'Projects',contact:'Contact'},
+ approved:'Approved contractor, Saudi Energy',
+ h1:'Reliable power, delivered end to end.',
+ hp:'An energy turnkey and general contracting company in Jeddah. We design, build, operate and maintain power, renewable and MEP systems for every sector.',
+ c1:'Explore services',c2:'Start a project',
+ figs:[['9.6 MW','Power plant of 6 synchronised CAT modules'],['33 kV','Switchgear installed and commissioned'],['99.9%','Site uptime with our hybrid telecom solution'],['7','Sectors served, from residential to mining']],
+ wk:'What we do',wh:'One partner from design to handover',wp:'As an EPC, IPP and one-stop shop, we bring engineering, procurement, installation and maintenance under one roof.',all:'All services',
+ svcs:[
+  ['bolt','switchgear','Power generation and distribution','Turnkey power plants, switchgear, transformers and electrification for public and private networks.'],
+  ['sun','solar','Renewable and hybrid energy','Solar, storage and hybrid systems sized to each site, from rooftops to off-grid stations.'],
+  ['chip','cables','Control and automation','ComAp and SCADA control, remote monitoring and smart energy management.'],
+  ['tower','telecom','Telecommunication solutions','Hybrid power for BTS, microwave repeaters and remote sites, with up to zero engine hours.'],
+  ['build','hvac','MEP and building works','HVAC, firefighting, fire alarm, water supply, finishing and painting for commercial and residential projects.'],
+  ['cam','cctv','CCTV and fiber optic','Surveillance, fiber splicing, patch panels and network cabinets for secure sites.']],
+ fk:'Featured project',fh:'Souq 7, Jeddah',fp:'Full electrification and MEP delivery for AZAD Properties’ Souq 7 retail destination, including the signature green outdoor lighting.',
+ fchips:['Electrification','Outdoor lighting','Sub-electrical panels','HVAC','Firefighting','Fire alarm','Water supply','Infrastructure','Painting'],fc:'See all projects',
+ ck:'Trusted by',ch:'Clients and partners',
+ band:'Have a project in mind?',bandp:'Tell us about your site and energy needs. Our engineers will come back with a tailored proposal.',bandc:'Contact our team',
+ // about
+ ak:'About us',ah:'Engineering sustainable energy for the Kingdom',ap:'Qaswarat Al-Arab is an energy turnkey solution company working in power generation, transmission and distribution.',
+ a1:'We bring efficient energy solutions through continuous engagement with every stakeholder: the client first, our suppliers and service providers, and our own talented team.',
+ a2:'Our offer combines the design, development, construction, operation and maintenance of energy systems. We are an EPC, IPP and one-stop shop for hybrid, renewable, efficiency, storage and control solutions.',
+ mh:'Our mission',mp:'To provide cutting-edge energy solutions that empower communities, enhance sustainability and drive economic growth, with reliable, efficient and environmentally responsible systems.',
+ vh:'Our vision',vp:'To lead the transition to a sustainable and efficient energy future, and be the preferred partner transforming how energy is produced, managed and consumed.',
+ vk:'Core values',vt:'What guides every project',
+ vals:[['Innovation','Adopting the latest technologies to improve efficiency and sustainability.'],['Customised solutions','Every system is designed around the client’s unique demand.'],['Optimisation','Reducing consumption and improving equipment performance.'],['Integrity','The highest standards of ethics and transparency.'],['Reliability','Robust hybrid systems for uninterrupted power.'],['Sustainability','Lower environmental impact through renewables.'],['Customer focus','Putting our clients’ needs and satisfaction first.']],
+ tk:'Leadership',th:'Key team members',
+ team:[['FE','Eng. Fakhreldin B. Eltayeb','Founder and CEO','Over two decades across the USA, UAE and Sudan, from software engineering at IBM to sales, project and procurement leadership. MBA and PMP certified.'],['OS','Eng. Osama Siddig Al Ebeed','Projects Manager','Civil engineer with 16+ years in construction, infrastructure and renewable energy, including off-grid power projects. MSc in Engineering Management.'],['EB','Eng. Eljaily Elsayed Babiker','Architect and Designer','Seven years in architectural design and site supervision, skilled in Revit, AutoCAD, ArchiCAD, Lumion and 3ds Max.']],
+ crk:'Credentials',crh:'Registered and approved',
+ creds:[['shield','Approved contractor','Pre-qualified by Saudi Energy (SE)'],['doc','Commercial registration','CR 7037323578, Ministry of Commerce'],['check','VAT registered','Zakat, Tax and Customs Authority']],
+ // services
+ sk:'Services',sh:'Turnkey energy solutions, managed for you',sp:'From the first investment idea to commissioning and field training, one accountable team runs every stage.',
+ stepk:'How we deliver',steph:'Our turnkey process',
+ steps:[['Project management',['Field survey','Cost and feasibility analysis','Process management']],['Engineering and design',['System and detailed design','Load and shading analysis','Product selection']],['Procurement',['Material supply lists','Quality control','Logistics']],['Installation',['Installation and assembly','Quality control','Health and safety']],['Operation and maintenance',['Commissioning and tests','Remote monitoring','Field training']]],
+ solk:'Solutions',solh:'What we build',
+ sols:[
+  ['power-plant','Power generation and distribution','Turnkey generation and distribution, from synchronised power plants to substation equipment and network electrification.',['Synchronised gas and diesel plants','33 kV switchgear','415/11 kV step-up transformers','Fuel management systems','Meter box replacement for SEC']],
+  ['solar','Renewable, hybrid and storage','Custom renewable systems that cut fuel use and keep sites running around the clock.',['Solar PV systems','Battery energy storage','Hybrid diesel and solar','Solar street lighting','Energy efficiency audits']],
+  ['telecom','Telecom and remote sites','Reliable infrastructure for BTS, microwave repeaters, VSAT and rural telephony, even in the most remote locations.',['Minimised space requirement','99.9% site uptime','No micro interruptions','Up to zero engine running hours']],
+  ['switchgear-33kv','Control, automation and monitoring','Controls that keep systems stable and secure, with portals to track performance and battery health from anywhere.',['ComAp and SCADA control','YASKAWA drive cloud','Real-time alarms','Online and phone support']],
+  ['souq-entrance','MEP, finishing and infrastructure','Complete building services and civil works for retail, commercial and residential developments.',['HVAC and duct work','Firefighting and fire alarm','Water supply and irrigation','Asphalt and infrastructure','Painting and waterproofing','CCTV and fiber optic']]],
+ seck:'Sectors served',sech:'Where our systems run',
+ sectors:['Residential','Telecommunication','Public grid and infrastructure','Industrial','Agricultural','Mining','Power and automation'],
+ // projects
+ pk:'Projects',ph:'Work we have delivered',pp:'A selection of power, MEP and infrastructure projects across Jeddah and the region.',
+ cats:{all:'All',power:'Power',mep:'MEP',infra:'Infrastructure',build:'Finishing',sec:'Security'},
+ shots:[['hero','power','Outdoor lighting','Souq 7, Jeddah'],['souq-entrance','power','Entrance lighting','Souq 7, Jeddah'],['power-plant','power','9.6 MW power plant','6 synchronised CAT modules'],['switchgear-33kv','power','33 kV switchgear','Power plant project'],['meters','power','Meter box replacement','Saudi Electricity Company'],['panel','power','Sub-electrical panels','Souq 7, Jeddah'],['hvac','mep','HVAC duct work','Jeddah'],['fire','mep','Firefighting pump room','Souq 7, Jeddah'],['souq-facade','build','Facade painting','Souq 7, Jeddah'],['villas','build','Villas finishing','Abhur, Jeddah'],['villa-interior','build','Interior finishing','Abhur, Jeddah'],['asphalt','infra','Asphalt and road marking','Jeddah'],['cables','infra','Cable routing','Souq 7, Jeddah'],['cctv','sec','CCTV control room','Jeddah'],['team','infra','Our field team','Jeddah']],
+ plh:'Executed projects',
+ plist:[['AZAD Souq 7 electrification','Jeddah, KSA'],['Al Juan meter boxes replacement','Jeddah, KSA'],['Al Mizyan Iscan villas electrification','Jeddah, KSA'],['Riah Al Aamar, 6 villas finishing','Jeddah, KSA'],['GNPOC Diffra temporary power plant','Sudan'],['GNPOC Tomah South','Sudan'],['GNPOC Neem','Sudan'],['STAROIL SHPOC','Sudan'],['NEC Atbara','Sudan'],['NEC Shendi','Sudan'],['CAA Khartoum','Sudan'],['ComAp control systems','Multiple sites']],
+ // contact
+ ctk:'Contact',cth:'Let’s talk about your project',ctp:'Send us a few details and our engineering team will get back to you within one working day.',
+ info:[['pin','Office','Jeddah, Kingdom of Saudi Arabia'],['phone','Phone','To be confirmed by client'],['mail','Email','To be confirmed by client']],
+ f:{name:'Full name',co:'Company',email:'Email',phone:'Phone',type:'Project type',msg:'Tell us about your project',send:'Send enquiry',types:['Power and distribution','Renewable or hybrid energy','Telecom site','MEP and finishing','Other'],ok:'Thank you. This is a design preview, so the message was not sent.'},
+ cnote:'Contact details shown are placeholders until confirmed.',
+ foot:'Energy turnkey solutions and general contracting, from design to maintenance.',fl:'Pages',fs:'Services',
+ rights:'Qaswarat Al-Arab General Contracting Company',preview:'Design preview, December 2026'
+},
+ar:{
+ name:'قسورة العرب',tag:'للمقاولات العامة',other:'English',
+ nav:{home:'الرئيسية',about:'من نحن',services:'خدماتنا',projects:'مشاريعنا',contact:'تواصل معنا'},
+ approved:'مقاول معتمد لدى السعودية للطاقة',
+ h1:'طاقة موثوقة، من التصميم حتى التشغيل.',
+ hp:'شركة حلول طاقة متكاملة ومقاولات عامة في جدة. نصمّم وننفّذ ونشغّل ونصون أنظمة الطاقة والطاقة المتجددة والأعمال الكهروميكانيكية لجميع القطاعات.',
+ c1:'استكشف خدماتنا',c2:'ابدأ مشروعك',
+ figs:[['9.6 ميغاواط','محطة توليد من 6 وحدات CAT متزامنة'],['33 ك.ف','لوحات مفاتيح جهد متوسط تم تركيبها وتشغيلها'],['99.9%','جاهزية المواقع بحلولنا الهجينة للاتصالات'],['7','قطاعات نخدمها من السكني إلى التعدين']],
+ wk:'ماذا نقدّم',wh:'شريك واحد من التصميم حتى التسليم',wp:'بصفتنا مقاول EPC ومنتج طاقة مستقل، نجمع الهندسة والتوريد والتركيب والصيانة تحت سقف واحد.',all:'جميع الخدمات',
+ svcs:[
+  ['bolt','switchgear','توليد الطاقة وتوزيعها','محطات توليد متكاملة ولوحات مفاتيح ومحولات وأعمال كهرباء للشبكات العامة والخاصة.'],
+  ['sun','solar','الطاقة المتجددة والهجينة','أنظمة شمسية وتخزين وأنظمة هجينة مصممة لكل موقع، من الأسطح إلى المحطات خارج الشبكة.'],
+  ['chip','cables','التحكم والأتمتة','أنظمة تحكم ComAp وسكادا، ومراقبة عن بُعد، وإدارة ذكية للطاقة.'],
+  ['tower','telecom','حلول الاتصالات','طاقة هجينة لمحطات الاتصالات والمكررات والمواقع النائية، مع تشغيل شبه معدوم للمولدات.'],
+  ['build','hvac','الأعمال الكهروميكانيكية والمباني','التكييف، مكافحة الحريق، إنذار الحريق، شبكات المياه، التشطيبات والدهانات للمشاريع التجارية والسكنية.'],
+  ['cam','cctv','كاميرات المراقبة والألياف الضوئية','أنظمة مراقبة ولحام ألياف ولوحات توزيع وخزائن شبكات للمواقع الآمنة.']],
+ fk:'مشروع مميز',fh:'سوق 7، جدة',fp:'تنفيذ أعمال الكهرباء والأعمال الكهروميكانيكية كاملة لوجهة سوق 7 التابعة لشركة أزاد العقارية، بما فيها الإنارة الخارجية الخضراء المميزة.',
+ fchips:['أعمال الكهرباء','الإنارة الخارجية','اللوحات الفرعية','التكييف','مكافحة الحريق','إنذار الحريق','شبكات المياه','البنية التحتية','الدهانات'],fc:'شاهد جميع المشاريع',
+ ck:'شركاء النجاح',ch:'عملاؤنا وشركاؤنا',
+ band:'لديك مشروع؟',bandp:'أخبرنا عن موقعك واحتياجاتك من الطاقة، وسيعود إليك مهندسونا بعرض مصمّم لك.',bandc:'تواصل مع فريقنا',
+ ak:'من نحن',ah:'هندسة طاقة مستدامة للمملكة',ap:'قسورة العرب شركة حلول طاقة متكاملة تعمل في توليد الطاقة ونقلها وتوزيعها.',
+ a1:'نقدّم حلول طاقة فعّالة عبر تواصل مستمر مع جميع الأطراف: العميل أولاً، ثم موردونا ومقدمو الخدمات، وفريقنا الموهوب.',
+ a2:'نجمع بين تصميم أنظمة الطاقة وتطويرها وإنشائها وتشغيلها وصيانتها. نحن مقاول EPC ومنتج طاقة مستقل ومتجر شامل للحلول الهجينة والمتجددة وكفاءة الطاقة والتخزين والتحكم.',
+ mh:'رسالتنا',mp:'تقديم حلول طاقة متطورة تمكّن المجتمعات وتعزز الاستدامة وتدفع النمو الاقتصادي، عبر أنظمة موثوقة وفعّالة ومسؤولة بيئياً.',
+ vh:'رؤيتنا',vp:'أن نقود التحول نحو مستقبل طاقة مستدام وفعّال، وأن نكون الشريك المفضل في تغيير طريقة إنتاج الطاقة وإدارتها واستهلاكها.',
+ vk:'قيمنا',vt:'ما يوجّه كل مشروع',
+ vals:[['الابتكار','تبنّي أحدث التقنيات لتحسين الكفاءة والاستدامة.'],['حلول مخصصة','كل نظام مصمم وفق احتياج العميل الخاص.'],['التحسين والكفاءة','خفض الاستهلاك ورفع أداء المعدات.'],['النزاهة','أعلى معايير الأخلاق والشفافية.'],['الموثوقية','أنظمة هجينة متينة لطاقة دون انقطاع.'],['الاستدامة','أثر بيئي أقل عبر الطاقة المتجددة.'],['التركيز على العميل','احتياجات عملائنا ورضاهم أولاً.']],
+ tk:'القيادة',th:'أعضاء الفريق الرئيسيون',
+ team:[['ف','م. فخر الدين ب. الطيب','المؤسس والرئيس التنفيذي','أكثر من عقدين من الخبرة في الولايات المتحدة والإمارات والسودان، من هندسة البرمجيات في IBM إلى قيادة المبيعات والمشاريع والمشتريات. حاصل على MBA وشهادة PMP.'],['أ','م. أسامة صديق العبيد','مدير المشاريع','مهندس مدني بخبرة تتجاوز 16 عاماً في الإنشاءات والبنية التحتية والطاقة المتجددة، منها مشاريع توليد خارج الشبكة. ماجستير في الإدارة الهندسية.'],['ج','م. الجيلي السيد بابكر','مهندس معماري ومصمم','سبع سنوات في التصميم المعماري والإشراف على المواقع، ويجيد Revit وAutoCAD وArchiCAD وLumion و3ds Max.']],
+ crk:'الاعتمادات',crh:'مسجّلون ومعتمدون',
+ creds:[['shield','مقاول معتمد','مؤهل لدى الشركة السعودية للطاقة'],['doc','السجل التجاري','7037323578، وزارة التجارة'],['check','مسجّل في ضريبة القيمة المضافة','هيئة الزكاة والضريبة والجمارك']],
+ sk:'خدماتنا',sh:'حلول طاقة متكاملة ندير تفاصيلها عنك',sp:'من فكرة الاستثمار الأولى حتى التشغيل والتدريب الميداني، فريق واحد مسؤول عن كل مرحلة.',
+ stepk:'كيف ننفّذ',steph:'منهجيتنا المتكاملة',
+ steps:[['إدارة المشاريع',['المسح الميداني','تحليل التكلفة والجدوى','إدارة العمليات']],['الهندسة والتصميم',['تصميم النظام والتفاصيل','تحليل الأحمال والتظليل','اختيار المنتجات']],['التوريد',['قوائم توريد المواد','ضبط الجودة','الخدمات اللوجستية']],['التركيب',['التركيب والتجميع','ضبط الجودة','الصحة والسلامة']],['التشغيل والصيانة',['التشغيل واختبارات الأداء','المراقبة عن بُعد','التدريب الميداني']]],
+ solk:'الحلول',solh:'ما نبنيه',
+ sols:[
+  ['power-plant','توليد الطاقة وتوزيعها','حلول توليد وتوزيع متكاملة، من محطات التوليد المتزامنة إلى معدات المحطات الفرعية وكهربة الشبكات.',['محطات توليد متزامنة','لوحات مفاتيح 33 ك.ف','محولات رفع 415/11 ك.ف','أنظمة إدارة الوقود','استبدال صناديق العدادات للشركة السعودية للكهرباء']],
+  ['solar','الطاقة المتجددة والهجينة والتخزين','أنظمة متجددة مخصصة تخفض استهلاك الوقود وتبقي المواقع تعمل على مدار الساعة.',['أنظمة الطاقة الشمسية','تخزين الطاقة بالبطاريات','أنظمة هجينة ديزل وشمسية','إنارة الشوارع بالطاقة الشمسية','تدقيق كفاءة الطاقة']],
+  ['telecom','الاتصالات والمواقع النائية','بنية تحتية موثوقة لمحطات الاتصالات والمكررات والأقمار الصناعية والهاتف الريفي، حتى في أبعد المواقع.',['مساحة أقل','جاهزية 99.9% للموقع','دون انقطاعات لحظية','تشغيل شبه معدوم للمولدات']],
+  ['switchgear-33kv','التحكم والأتمتة والمراقبة','أنظمة تحكم تحافظ على استقرار الأنظمة وأمانها، مع بوابات لمتابعة الأداء وحالة البطاريات من أي مكان.',['تحكم ComAp وسكادا','منصة YASKAWA السحابية','تنبيهات فورية','دعم عبر الإنترنت والهاتف']],
+  ['souq-entrance','الأعمال الكهروميكانيكية والتشطيبات والبنية التحتية','خدمات مبانٍ متكاملة وأعمال مدنية للمشاريع التجارية والسكنية.',['التكييف ومجاري الهواء','مكافحة وإنذار الحريق','شبكات المياه والري','السفلتة والبنية التحتية','الدهانات والعزل المائي','كاميرات المراقبة والألياف']]],
+ seck:'القطاعات',sech:'أين تعمل أنظمتنا',
+ sectors:['السكني','الاتصالات','الشبكة العامة والبنية التحتية','الصناعي','الزراعي','التعدين','الطاقة والأتمتة'],
+ pk:'مشاريعنا',ph:'أعمال أنجزناها',pp:'مختارات من مشاريع الطاقة والأعمال الكهروميكانيكية والبنية التحتية في جدة والمنطقة.',
+ cats:{all:'الكل',power:'الطاقة',mep:'كهروميكانيك',infra:'بنية تحتية',build:'تشطيبات',sec:'أنظمة أمنية'},
+ shots:[['hero','power','الإنارة الخارجية','سوق 7، جدة'],['souq-entrance','power','إنارة المدخل','سوق 7، جدة'],['power-plant','power','محطة توليد 9.6 ميغاواط','6 وحدات CAT متزامنة'],['switchgear-33kv','power','لوحات مفاتيح 33 ك.ف','مشروع محطة توليد'],['meters','power','استبدال صناديق العدادات','الشركة السعودية للكهرباء'],['panel','power','اللوحات الكهربائية الفرعية','سوق 7، جدة'],['hvac','mep','أعمال مجاري التكييف','جدة'],['fire','mep','غرفة مضخات الحريق','سوق 7، جدة'],['souq-facade','build','دهان الواجهات','سوق 7، جدة'],['villas','build','تشطيب الفلل','أبحر، جدة'],['villa-interior','build','التشطيبات الداخلية','أبحر، جدة'],['asphalt','infra','السفلتة وتخطيط الطرق','جدة'],['cables','infra','تمديد الكابلات','سوق 7، جدة'],['cctv','sec','غرفة التحكم بالمراقبة','جدة'],['team','infra','فريقنا الميداني','جدة']],
+ plh:'المشاريع المنفذة',
+ plist:[['كهربة سوق 7 - أزاد','جدة'],['استبدال صناديق العدادات - الجوان','جدة'],['كهربة فلل إسكان الميزان','جدة'],['تشطيب 6 فلل - رياح العامر','جدة'],['محطة توليد مؤقتة - GNPOC دفرة','السودان'],['GNPOC توما الجنوبية','السودان'],['GNPOC نيم','السودان'],['STAROIL SHPOC','السودان'],['NEC عطبرة','السودان'],['NEC شندي','السودان'],['CAA الخرطوم','السودان'],['أنظمة تحكم ComAp','مواقع متعددة']],
+ ctk:'تواصل معنا',cth:'لنتحدث عن مشروعك',ctp:'أرسل لنا بعض التفاصيل، وسيتواصل معك فريقنا الهندسي خلال يوم عمل واحد.',
+ info:[['pin','المكتب','جدة، المملكة العربية السعودية'],['phone','الهاتف','بانتظار التأكيد من العميل'],['mail','البريد الإلكتروني','بانتظار التأكيد من العميل']],
+ f:{name:'الاسم الكامل',co:'الشركة',email:'البريد الإلكتروني',phone:'رقم الجوال',type:'نوع المشروع',msg:'أخبرنا عن مشروعك',send:'إرسال الطلب',types:['الطاقة والتوزيع','طاقة متجددة أو هجينة','موقع اتصالات','أعمال كهروميكانيكية وتشطيبات','أخرى'],ok:'شكراً لك. هذه نسخة تصميم تجريبية، لذا لم تُرسل الرسالة.'},
+ cnote:'بيانات التواصل المعروضة مؤقتة حتى يتم تأكيدها.',
+ foot:'حلول طاقة متكاملة ومقاولات عامة، من التصميم حتى الصيانة.',fl:'الصفحات',fs:'الخدمات',
+ rights:'شركة قسورة العرب للمقاولات العامة',preview:'نسخة تصميم تجريبية، ديسمبر 2026'
+}};
+const CLIENTS={en:['Saudi Energy','National Water Company','AZAD Properties','Souq 7','MTCO','Zad Al Mamaar','Dal Energy','Sorouh Al Khayal'],ar:['السعودية للطاقة','شركة المياه الوطنية','أزاد العقارية','سوق 7','MTCO','زاد المعمار','دال للطاقة','صروح الخيال']};
+const PARTNERS=['Schneider Electric','Huawei','JinkoSolar','Alfanar','ComAp','YASKAWA','Johnson Controls','Nextracker','Simplex','KONE','Jazeera Paints','S2E'];
+
+let L='en';try{L=localStorage.getItem('qa-lang')||'en'}catch(e){}
+const pages=['home','about','services','projects','contact'];
+let filter='all';
+const $=(s)=>document.querySelector(s);
+const img=(n,alt='',cls='')=>`<img src="img/${n}.webp" alt="${alt}" loading="lazy" ${cls?`class="${cls}"`:''}>`;
+const head=(k,h,p,extra='')=>`<div class="head"><div><span class="kick">${k}</span><h2>${h}</h2>${p?`<p class="lead">${p}</p>`:''}</div>${extra}</div>`;
+const pageHero=(t,k,h,p,pic)=>`<section class="hero page-hero"><img class="bg" src="img/${pic}.webp" alt=""><div class="wrap fade"><span class="kick" style="color:#e3a6e8">${k}</span><h1>${h}</h1><p>${p}</p></div></section>`;
+const band=(t)=>`<section style="padding-top:0"><div class="wrap"><div class="band"><div><h2>${t.band}</h2><p>${t.bandp}</p></div><a class="btn pri" href="#contact">${t.bandc} ${arr}</a></div></div></section>`;
+
+const V={
+home:(t)=>`
+<section class="hero"><img class="bg" src="img/hero.webp" alt="" fetchpriority="high"><div class="wrap fade">
+ <span class="badge"><i>${ic('check')}</i>${t.approved}</span>
+ <h1>${t.h1}</h1><p>${t.hp}</p>
+ <div class="cta"><a class="btn pri" href="#services">${t.c1} ${arr}</a><a class="btn ghost" href="#contact">${t.c2}</a></div>
+</div></section>
+<section class="figs"><div class="wrap">${t.figs.map(f=>`<div class="fig"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div></section>
+<section><div class="wrap">${head(t.wk,t.wh,t.wp,`<a class="btn line" href="#services">${t.all} ${arr}</a>`)}
+ <div class="grid3">${t.svcs.map(s=>`<a class="svc" href="#services">${img(s[1],s[2])}<div><span class="ico">${ic(s[0])}</span><h3>${s[2]}</h3><p>${s[3]}</p></div></a>`).join('')}</div></div></section>
+<section class="feature"><div class="wrap">
+ <div class="shots">${img('souq-facade',t.fh)}${img('souq-entrance','')}${img('panel','')}</div>
+ <div><span class="kick">${t.fk}</span><h2>${t.fh}</h2><p style="margin-top:16px">${t.fp}</p>
+ <div class="chips">${t.fchips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+ <a class="btn pri" href="#projects">${t.fc} ${arr}</a></div>
+</div></section>
+<section><div class="wrap">${head(t.ck,t.ch,'')}
+ <div class="logos">${CLIENTS[L].map(c=>`<span>${c}</span>`).join('')}</div>
+ <div class="logos" style="margin-top:12px">${PARTNERS.map(c=>`<span style="font-weight:500">${c}</span>`).join('')}</div>
+</div></section>
+${band(t)}`,
+
+about:(t)=>`${pageHero(t,t.ak,t.ah,t.ap,'team')}
+<section><div class="wrap split">${img('switchgear',t.ah)}<div class="txt"><span class="kick">${t.ak}</span><h2>${t.ah}</h2><p>${t.a1}</p><p>${t.a2}</p></div></div></section>
+<section style="padding-top:0"><div class="wrap mv"><article><h3 style="font-size:26px">${t.mh}</h3><p>${t.mp}</p></article><article><h3 style="font-size:26px">${t.vh}</h3><p>${t.vp}</p></article></div></section>
+<section style="background:var(--soft)"><div class="wrap">${head(t.vk,t.vt,'')}<div class="vals">${t.vals.map(v=>`<div><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join('')}</div></div></section>
+<section><div class="wrap">${head(t.tk,t.th,'')}<div class="team">${t.team.map(p=>`<article class="person"><span class="av">${p[0]}</span><h3>${p[1]}</h3><span class="role">${p[2]}</span><p>${p[3]}</p></article>`).join('')}</div></div></section>
+<section style="padding-top:0"><div class="wrap">${head(t.crk,t.crh,'')}<div class="creds">${t.creds.map(c=>`<div class="cred"><span class="ico">${ic(c[0])}</span><div><h3 style="font-size:17px">${c[1]}</h3><span>${c[2]}</span></div></div>`).join('')}</div></div></section>
+${band(t)}`,
+
+services:(t)=>`${pageHero(t,t.sk,t.sh,t.sp,'switchgear-33kv')}
+<section><div class="wrap">${head(t.stepk,t.steph,'')}<div class="steps">${t.steps.map(s=>`<div class="step"><h3>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
+<section style="background:var(--soft)"><div class="wrap">${head(t.solk,t.solh,'')}<div class="sol">${t.sols.map(s=>`<article class="solrow">${img(s[0],s[1])}<div><h3 style="font-size:clamp(22px,2.4vw,28px)">${s[1]}</h3><p>${s[2]}</p><ul class="ticks">${s[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('')}</div></div></section>
+<section><div class="wrap">${head(t.seck,t.sech,'')}<div class="sectors">${t.sectors.map(s=>`<span>${s}</span>`).join('')}</div></div></section>
+${band(t)}`,
+
+projects:(t)=>`${pageHero(t,t.pk,t.ph,t.pp,'souq-entrance')}
+<section><div class="wrap">
+ <div class="filters" role="group">${Object.entries(t.cats).map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="${k===filter}">${v}</button>`).join('')}</div>
+ <div class="gal" id="gal"></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">${head(t.pk,t.plh,'')}<div class="plist">${t.plist.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div></div></section>
+${band(t)}`,
+
+contact:(t)=>`${pageHero(t,t.ctk,t.cth,t.ctp,'asphalt')}
+<section><div class="wrap contact">
+ <div class="info">${t.info.map(c=>`<div class="cred"><span class="ico">${ic(c[0])}</span><div><h3 style="font-size:17px">${c[1]}</h3><span>${c[2]}</span></div></div>`).join('')}
+  <p class="note">${t.cnote}</p></div>
+ <form id="form" novalidate>
+  <label>${t.f.name}<input id="f-name" name="name" autocomplete="name" required></label>
+  <label>${t.f.co}<input id="f-co" name="company" autocomplete="organization"></label>
+  <label>${t.f.email}<input id="f-email" name="email" type="email" autocomplete="email" dir="ltr"></label>
+  <label>${t.f.phone}<input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" placeholder="+966"></label>
+  <label class="full">${t.f.type}<select id="f-type" name="type">${t.f.types.map(x=>`<option>${x}</option>`).join('')}</select></label>
+  <label class="full">${t.f.msg}<textarea id="f-msg" name="message"></textarea></label>
+  <div class="full"><button class="btn pri" type="submit">${t.f.send} ${arr}</button></div>
+ </form>
+</div></section>`
+};
+
+function gallery(){
+ const t=T[L],g=$('#gal');if(!g)return;
+ g.innerHTML=t.shots.filter(s=>filter==='all'||s[1]===filter).map(s=>`<figure class="shot fade">${img(s[0],s[2])}<figcaption><b>${s[2]}</b><span>${s[3]}</span></figcaption></figure>`).join('');
+}
+
+function render(){
+ const t=T[L];
+ const p=pages.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+ document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ document.title=(L==='ar'?'قسورة العرب':'Qaswarat Al-Arab')+' | '+t.nav[p];
+ $('#bname').textContent=t.name;$('#btag').textContent=t.tag;
+ $('#lang span').textContent=t.other;
+ $('#nav').innerHTML=pages.map(k=>`<a href="#${k}" ${k===p?'aria-current="page"':''}>${t.nav[k]}</a>`).join('');
+ $('#main').innerHTML=V[p](t);
+ $('#foot').innerHTML=`<div class="top"><div><div class="tile"><img src="img/logo.webp" alt="${t.rights}"></div><p style="max-width:40ch">${t.foot}</p></div>
+  <div><h3>${t.fl}</h3>${pages.map(k=>`<a href="#${k}">${t.nav[k]}</a>`).join('')}</div>
+  <div><h3>${t.fs}</h3>${t.svcs.slice(0,5).map(s=>`<a href="#services">${s[2]}</a>`).join('')}</div></div>
+  <div class="bot"><span>© 2026 ${t.rights}</span><span>${t.preview}</span></div>`;
+ gallery();
+ $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
+}
+
+$('#lang').addEventListener('click',()=>{L=L==='en'?'ar':'en';try{localStorage.setItem('qa-lang',L)}catch(e){}const y=scrollY;render();scrollTo(0,y)});
+$('#menu').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+$('#main').addEventListener('click',(e)=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));gallery()});
+$('#main').addEventListener('submit',(e)=>{e.preventDefault();const f=e.target;if(f.querySelector('.ok'))return;const d=document.createElement('p');d.className='ok';d.textContent=T[L].f.ok;f.appendChild(d)});
+render();
+}
+</script>
+</body>
+</html>
